@@ -54,7 +54,7 @@ package at `vendor/bluenostrum/plugin-infection/`, so `../../..` is the project 
 
 | Setting | Value |
 |---|---|
-| Source | `src/`; tests live in `tests/` (php-pds/skeleton) |
+| Source | `src/`; tests live in `tests/` |
 | `minMsi`, `minCoveredMsi` | 100 |
 | Mutators | `@default`, `ArrayItemRemoval` removing every item |
 | Ignored | Every `assert()` line: tests run with assertions off, as production does, so nothing can kill a mutant inside one |
