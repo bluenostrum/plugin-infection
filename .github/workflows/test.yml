@@ -1,0 +1,72 @@
+name: vendor/bin/bluenostrum-dev ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ "**" ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} • vendor/bin/bluenostrum-dev ci
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+          extensions: fileinfo, intl, mbstring, xml, openssl
+          ini-values: memory_limit=2G, zend.assertions=0
+
+      # setup-php appends ini-values to conf.d/99-pecl.ini; keep them in a
+      # file of our own so no later cleanup can drop them.
+      - name: Pin project php.ini values
+        run: |
+          printf 'memory_limit=2G\nzend.assertions=0\n' \
+            | sudo tee /etc/php/8.5/cli/conf.d/99-zz-project.ini
+          php -v
+          php -i | grep -E "^(zend.assertions|memory_limit) "
+
+      - name: Configure Composer auth for private GitHub repos
+        env:
+          TOKEN: ${{ secrets.CORE_REPO_TOKEN }}
+        run: |
+          composer config --global --auth github-oauth.github.com "$TOKEN"
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies (with dev)
+        run: composer install --no-interaction --prefer-dist --ansi
+
+      - name: Run quality + tests
+        run: vendor/bin/bluenostrum-dev ci

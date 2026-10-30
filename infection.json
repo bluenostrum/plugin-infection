@@ -1,0 +1,56 @@
+{
+    "$schema": "../../infection/infection/resources/schema.json",
+    "timeout": 10,
+    "tmpDir": "../../../var/infection",
+    "source": {
+        "directories": [
+            "../../../src"
+        ],
+        "excludes": [
+            "Tests"
+        ]
+    },
+    "logs": {
+        "text": "../../../var/infection.log"
+    },
+    "mutators": {
+        "@default": true,
+        "global-ignoreSourceCodeByRegex": [
+            "assert\\(.*\\);"
+        ],
+        "ArrayItemRemoval": {
+            "settings": {
+                "remove": "all"
+            }
+        },
+        "DecrementInteger": {
+            "ignoreSourceCodeByRegex": [
+                "length: \\d+,?",
+                "options: \\['default' => \\d+\\],?"
+            ]
+        },
+        "FalseValue": {
+            "ignoreSourceCodeByRegex": [
+                "(nullable|unique): false,?",
+                "options: \\['default' => false\\],?"
+            ]
+        },
+        "IncrementInteger": {
+            "ignoreSourceCodeByRegex": [
+                "length: \\d+,?",
+                "options: \\['default' => \\d+\\],?"
+            ]
+        },
+        "TrueValue": {
+            "ignoreSourceCodeByRegex": [
+                "(nullable|unique): true,?",
+                "options: \\['default' => true\\],?"
+            ]
+        }
+    },
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    "phpUnit": {
+        "configDir": "../../.."
+    }
+}

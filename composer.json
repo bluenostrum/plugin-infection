@@ -1,0 +1,60 @@
+{
+    "name": "bluenostrum/plugin-infection",
+    "description": "The bluenostrum Infection standard, shipped as the configuration every repository runs Infection with",
+    "license": "proprietary",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Antonio del Olmo",
+            "email": "adelolmo@bluenostrum.com"
+        }
+    ],
+    "require": {
+        "php": "^8.5.12",
+        "infection/infection": "^0.35"
+    },
+    "require-dev": {
+        "bluenostrum/plugin-captainhook": "^1.0.2",
+        "ergebnis/composer-normalize": "^2.54",
+        "roave/security-advisories": "dev-latest"
+    },
+    "repositories": [
+        {
+            "name": "plugin-captainhook",
+            "type": "vcs",
+            "url": "https://github.com/bluenostrum/plugin-captainhook"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "captainhook/captainhook-phar": true,
+            "captainhook/plugin-composer": true,
+            "ergebnis/composer-normalize": true,
+            "infection/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "bluenostrum-dev": {
+            "check": [
+                "composer audit",
+                "composer validate --strict",
+                "composer normalize --dry-run",
+                "composer lint"
+            ],
+            "watch": [
+                "infection.json"
+            ]
+        },
+        "captainhook": {
+            "config": "vendor/bluenostrum/plugin-captainhook/captainhook.json",
+            "force-install": true
+        }
+    },
+    "scripts": {
+        "lint": [
+            "@putenv XDEBUG_MODE=off",
+            "@php -r \"json_decode((string) file_get_contents('infection.json'), flags: JSON_THROW_ON_ERROR);\""
+        ]
+    }
+}
