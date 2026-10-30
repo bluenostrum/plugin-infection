@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b45326d95a7b25bdbacb307f3a016c9",
+    "content-hash": "c4c777f23aa8676078fcc9502ec25024",
     "packages": [
         {
             "name": "colinodell/json5",
@@ -2626,16 +2626,16 @@
     "packages-dev": [
         {
             "name": "bluenostrum/plugin-captainhook",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:bluenostrum/plugin-captainhook.git",
-                "reference": "fb57f8ae139e57f18f751d1ff705d40b7a39ba7b"
+                "reference": "573b39197b92d23385433fb1b85cf81a5a1cc974"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bluenostrum/plugin-captainhook/zipball/fb57f8ae139e57f18f751d1ff705d40b7a39ba7b",
-                "reference": "fb57f8ae139e57f18f751d1ff705d40b7a39ba7b",
+                "url": "https://api.github.com/repos/bluenostrum/plugin-captainhook/zipball/573b39197b92d23385433fb1b85cf81a5a1cc974",
+                "reference": "573b39197b92d23385433fb1b85cf81a5a1cc974",
                 "shasum": ""
             },
             "require": {
@@ -2664,7 +2664,7 @@
                         "composer phpunit"
                     ],
                     "watch": [
-                        "lib/",
+                        "src/",
                         "captainhook.json",
                         "captainhook.dev.json"
                     ]
@@ -2681,8 +2681,8 @@
             "scripts": {
                 "lint": [
                     "@putenv XDEBUG_MODE=off",
-                    "for script in bin/bluenostrum-dev bin/hook-block-self-credit lib/pipeline.sh; do bash -n \"$script\" || exit; done",
-                    "php -l lib/config.php"
+                    "for script in bin/bluenostrum-dev bin/hook-block-self-credit src/pipeline.sh; do bash -n \"$script\" || exit; done",
+                    "php -l src/config.php"
                 ],
                 "phpunit": [
                     "@putenv XDEBUG_MODE=off",
@@ -2700,10 +2700,10 @@
             ],
             "description": "Shared git hooks and check, ci, pre-commit and pre-push pipelines for bluenostrum repositories",
             "support": {
-                "source": "https://github.com/bluenostrum/plugin-captainhook/tree/1.0.2",
+                "source": "https://github.com/bluenostrum/plugin-captainhook/tree/1.1.0",
                 "issues": "https://github.com/bluenostrum/plugin-captainhook/issues"
             },
-            "time": "2026-10-30T09:54:06+00:00"
+            "time": "2026-10-30T16:21:07+00:00"
         },
         {
             "name": "captainhook/captainhook",
