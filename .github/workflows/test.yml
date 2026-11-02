@@ -28,23 +28,25 @@ jobs:
         with:
           persist-credentials: false
 
+      # composer consumer runs Infection, which needs a coverage driver; the
+      # script switches Xdebug on through XDEBUG_MODE.
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          coverage: none
+          coverage: xdebug
           tools: composer:v2
           extensions: fileinfo, intl, mbstring, xml, openssl
-          ini-values: memory_limit=2G, zend.assertions=0
+          ini-values: memory_limit=2G, xdebug.mode=off, zend.assertions=0
 
       # setup-php appends ini-values to conf.d/99-pecl.ini; keep them in a
       # file of our own so no later cleanup can drop them.
       - name: Pin project php.ini values
         run: |
-          printf 'memory_limit=2G\nzend.assertions=0\n' \
+          printf 'memory_limit=2G\nzend.assertions=0\nxdebug.mode=off\n' \
             | sudo tee /etc/php/8.5/cli/conf.d/99-zz-project.ini
           php -v
-          php -i | grep -E "^(zend.assertions|memory_limit) "
+          php -i | grep -E "^(zend.assertions|xdebug.mode|memory_limit) "
 
       - name: Configure Composer auth for private GitHub repos
         env:
@@ -52,6 +54,9 @@ jobs:
         run: |
           composer config --global --auth github-oauth.github.com "$TOKEN"
           git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+
+      - name: Verify Xdebug is loaded
+        run: php -m | grep -i xdebug || (echo "Xdebug not loaded" && exit 1)
 
       - name: Get Composer cache directory
         id: composer-cache
@@ -70,3 +75,69 @@ jobs:
 
       - name: Run quality + tests
         run: vendor/bin/bluenostrum-dev ci
+
+  lowest-deps:
+    name: PHP ${{ matrix.php }} • lowest production deps
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: xdebug
+          tools: composer:v2
+          extensions: fileinfo, intl, mbstring, xml, openssl
+          ini-values: memory_limit=2G, xdebug.mode=off, zend.assertions=0
+
+      - name: Pin project php.ini values
+        run: |
+          printf 'memory_limit=2G\nzend.assertions=0\nxdebug.mode=off\n' \
+            | sudo tee /etc/php/8.5/cli/conf.d/99-zz-project.ini
+          php -v
+          php -i | grep -E "^(zend.assertions|xdebug.mode|memory_limit) "
+
+      - name: Configure Composer auth for private GitHub repos
+        env:
+          TOKEN: ${{ secrets.CORE_REPO_TOKEN }}
+        run: |
+          composer config --global --auth github-oauth.github.com "$TOKEN"
+          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-lowest-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-lowest-
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies (locked)
+        run: composer install --no-interaction --prefer-dist --ansi
+
+      - name: Downgrade production dependencies to lowest versions
+        run: |
+          PACKAGES=$(php -r '$j = json_decode(file_get_contents("composer.json"), true); foreach (array_keys($j["require"]) as $p) { if ($p !== "php" && !str_starts_with($p, "ext-")) { echo $p, " "; } }')
+          composer update --prefer-lowest --prefer-stable --with-all-dependencies --no-interaction --prefer-dist --ansi $PACKAGES
+
+      - name: Show resolved production versions
+        run: composer show --direct --no-dev
+
+      # The configuration consumers receive must load and run on the lowest
+      # Infection the constraint admits, not only on the locked one.
+      - name: Run Infection with the shipped configuration against lowest versions
+        run: composer consumer

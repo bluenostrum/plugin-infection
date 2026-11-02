@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Runs Infection with the shipped infection.json on a consumer project, laid
+# out the way a consumer installs this package: the configuration under
+# vendor/bluenostrum/plugin-infection/, so its ../../.. paths resolve to the
+# project root. Infection validates the configuration against its schema as it
+# loads it, then must reach the configuration's MSI on the project's one class.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/../.." && pwd)
+project=$(mktemp -d)
+trap 'rm -rf "$project"' EXIT
+
+cp -R "$root/tests/consumer/project/." "$project"
+
+mkdir -p "$project/vendor/bluenostrum/plugin-infection"
+cp "$root/infection.json" "$project/vendor/bluenostrum/plugin-infection/infection.json"
+
+# The project borrows this repository's installed tools: Infection finds
+# PHPUnit under vendor/bin, and the tests load PHPUnit through vendor/autoload.php.
+ln -s "$root/vendor/bin" "$project/vendor/bin"
+printf "<?php\n\nreturn require '%s/vendor/autoload.php';\n" "$root" > "$project/vendor/autoload.php"
+
+cd "$project"
+
+php -d memory_limit=512M "$root/vendor/bin/infection" \
+    --configuration=vendor/bluenostrum/plugin-infection/infection.json \
+    --no-progress \
+    --show-mutations=0

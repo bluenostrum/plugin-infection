@@ -11,9 +11,15 @@ documents the consumer side.
 
 ## Commands
 
-A composer script runs one tool: `lint` (the configuration parses as JSON) and `deps` (configured in
-`composer-dependency-analyser.php`). Also `composer audit`,
+A composer script runs one tool: `lint` (the configuration parses as JSON), `deps` (configured in
+`composer-dependency-analyser.php`) and `consumer` (`tests/consumer/run`: Infection, with Xdebug
+coverage, runs the shipped `infection.json` on the one-class project in `tests/consumer/project/`,
+laid out as a consumer installs the package, so Infection validates the file against its schema
+and the project must reach the configured MSI). Also `composer audit`,
 `composer validate --strict`, `composer normalize --dry-run`.
+
+CI runs `consumer` twice: on the locked Infection, and in the `lowest-deps` job on the lowest
+version the `infection/infection` constraint admits.
 
 The pipelines and the git hooks come from `bluenostrum/plugin-captainhook`
 (`extra.captainhook.config` in `composer.json`), with the `check` list `composer.json` declares.
@@ -31,8 +37,10 @@ The pipelines and the git hooks come from `bluenostrum/plugin-captainhook`
 - Every path in `infection.json` is relative to its own directory, `vendor/bluenostrum/plugin-infection/`
   in a consumer, so `../../..` is the project root. Never write a path relative to the working
   directory.
-- A change to `infection.json` changes every repository: run Infection in at least one consumer
-  with the changed file before committing, and update `README.md` in the same commit.
+- A change to `infection.json` changes every repository: `composer consumer` proves the file loads
+  and runs, but run Infection in at least one real consumer with the changed file before
+  committing too, and update `README.md` in the same commit. Keep the consumer project's tests
+  killing every mutant, so the configured MSI stays reachable.
 - The standard never lowers the MSI or ignores code beyond what it lists. A setting only some
   repositories need goes on their command line (`--test-framework-options`), not here.
 

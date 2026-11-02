@@ -16,6 +16,7 @@
     "require-dev": {
         "bluenostrum/plugin-captainhook": "^1.3",
         "ergebnis/composer-normalize": "^2.56",
+        "phpunit/phpunit": "^13.4.6",
         "roave/security-advisories": "dev-latest",
         "shipmonk/composer-dependency-analyser": "^1.8"
     },
@@ -42,10 +43,12 @@
                 "composer validate --strict",
                 "composer normalize --dry-run",
                 "composer lint",
-                "composer deps"
+                "composer deps",
+                "composer consumer"
             ],
             "watch": [
-                "infection.json"
+                "infection.json",
+                "tests/"
             ]
         },
         "captainhook": {
@@ -54,6 +57,11 @@
         }
     },
     "scripts": {
+        "consumer": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv XDEBUG_MODE=coverage",
+            "tests/consumer/run"
+        ],
         "deps": [
             "@putenv XDEBUG_MODE=off",
             "composer-dependency-analyser"

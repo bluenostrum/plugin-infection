@@ -7,9 +7,13 @@ use ShipMonk\ComposerDependencyAnalyser\Config\ErrorType;
 
 $config = new Configuration();
 
-// The package holds no PHP code, and the analyser refuses to run with nothing
-// to scan: scan this configuration, which uses the analyser itself.
-$config->addPathToScan(__FILE__, isDev: true);
+// The package ships no PHP code; its only PHP is the consumer project
+// tests/consumer/run runs the shipped configuration against.
+$config->addPathToScan(__DIR__ . '/tests', isDev: true);
+
+// The consumer project loads its class from the copy Infection mutates, not
+// through this repository's autoloader.
+$config->ignoreErrorsOnPath(__DIR__ . '/tests/consumer/project', [ErrorType::UNKNOWN_CLASS]);
 
 // The package is infection.json alone: consumers run infection/infection with
 // it, and no PHP code here references the package.
