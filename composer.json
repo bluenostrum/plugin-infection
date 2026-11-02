@@ -16,7 +16,8 @@
     "require-dev": {
         "bluenostrum/plugin-captainhook": "^1.3",
         "ergebnis/composer-normalize": "^2.54",
-        "roave/security-advisories": "dev-latest"
+        "roave/security-advisories": "dev-latest",
+        "shipmonk/composer-dependency-analyser": "^1.8"
     },
     "repositories": [
         {
@@ -40,7 +41,8 @@
                 "composer audit",
                 "composer validate --strict",
                 "composer normalize --dry-run",
-                "composer lint"
+                "composer lint",
+                "composer deps"
             ],
             "watch": [
                 "infection.json"
@@ -52,6 +54,10 @@
         }
     },
     "scripts": {
+        "deps": [
+            "@putenv XDEBUG_MODE=off",
+            "composer-dependency-analyser"
+        ],
         "lint": [
             "@putenv XDEBUG_MODE=off",
             "@php -r \"json_decode((string) file_get_contents('infection.json'), flags: JSON_THROW_ON_ERROR);\""

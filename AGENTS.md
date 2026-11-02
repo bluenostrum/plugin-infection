@@ -11,7 +11,8 @@ documents the consumer side.
 
 ## Commands
 
-A composer script runs one tool: `lint` (the configuration parses as JSON). Also `composer audit`,
+A composer script runs one tool: `lint` (the configuration parses as JSON) and `deps` (configured in
+`composer-dependency-analyser.php`). Also `composer audit`,
 `composer validate --strict`, `composer normalize --dry-run`.
 
 The pipelines and the git hooks come from `bluenostrum/plugin-captainhook`
