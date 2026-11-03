@@ -11,8 +11,7 @@ documents the consumer side.
 
 ## Commands
 
-A composer script runs one tool: `lint` (the configuration parses as JSON), `deps` (configured in
-`composer-dependency-analyser.php`) and `consumer` (`tests/consumer/run`: Infection, with Xdebug
+A composer script runs one tool: `lint` (the configuration parses as JSON), `deps` (the shared configuration of `bluenostrum/plugin-dependency-analyser`, with the ignores under `extra.bluenostrum.dependency-analyser` in `composer.json`) and `consumer` (`tests/consumer/run`: Infection, with Xdebug
 coverage, runs the shipped `infection.json` on the one-class project in `tests/consumer/project/`,
 laid out as a consumer installs the package, so Infection validates the file against its schema
 and the project must reach the configured MSI). Also `composer audit`,
