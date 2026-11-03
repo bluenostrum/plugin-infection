@@ -15,7 +15,7 @@
     },
     "require-dev": {
         "bluenostrum/plugin-captainhook": "^1.4",
-        "bluenostrum/plugin-dependency-analyser": "^1.1",
+        "bluenostrum/plugin-dependency-analyser": "^1.2",
         "ergebnis/composer-normalize": "^2.56",
         "phpunit/phpunit": "^13.4.6",
         "roave/security-advisories": "dev-latest"
