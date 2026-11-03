@@ -38,7 +38,7 @@ final class InfectionCommandTest extends TestCase
         $process = new Process(
             [PHP_BINARY, __DIR__ . '/run.php', 'infection', '--no-ansi', ...$arguments],
             $project->root,
-            ['XDEBUG_MODE' => 'off', 'COMPOSER_ROOT_VERSION' => '1.0.0'],
+            ['COMPOSER' => false, 'XDEBUG_MODE' => 'off', 'COMPOSER_ROOT_VERSION' => '1.0.0'],
             timeout: null,
         );
 

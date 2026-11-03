@@ -10,25 +10,21 @@ every bluenostrum PHP repository shares, shipped as `infection.json`, and the Co
 
 ## Commands
 
-A composer script runs one tool and passes arguments through (`composer phpunit -- --filter Command`): `phpstan`, `psalm`, `phpunit`, `phpcs`, `phpcbf`, `rector` (dry run), `fix` (rector then phpcbf), `lint`, `deps` (the shared configuration of `bluenostrum/plugin-dependency-analyser`, with the ignores under `extra.bluenostrum.dependency-analyser` in `composer.json`), `coverage`, `infection` and `infection-diff` (this repository's own `src/`, run on a copy of `infection.json` under `vendor/bluenostrum/plugin-infection/`, where the shipped paths resolve) and `consumer` (`tests/consumer/run`: Infection, with Xdebug coverage, runs the shipped `infection.json` on the one-class project in `tests/consumer/project/`, laid out as a consumer installs the package, so Infection validates the file against its schema and the project must reach the configured MSI). Also `composer audit`, `composer validate --strict`, `composer normalize --dry-run`.
+Every tool runs as a Composer command a sibling bluenostrum plugin provides, each owning its whole command line (no path or option narrows a run): `phpstan`, `psalm`, `phpunit`, `phpcs` (`--fix` runs phpcbf), `rector` (`--fix` rewrites), `fix` (rector then phpcs, both fixing), `lint`, `deps`, `coverage`. Also `composer audit`, `composer validate --strict`, `composer normalize --dry-run`. Composer never loads a root package as a plugin, so `infection` and `infection-diff` here are this repository's own scripts (its `src/`, run on a copy of `infection.json` under `vendor/bluenostrum/plugin-infection/`, where the shipped paths resolve), as is `consumer` (`tests/consumer/run`: Infection, with Xdebug coverage, runs the shipped `infection.json` on the one-class project in `tests/consumer/project/`, laid out as a consumer installs the package, so Infection validates the file against its schema and the project must reach the configured MSI). A scoped run by hand goes to the tool itself on the generated configuration: `vendor/bin/phpstan analyse src`, `vendor/bin/psalm src`, `vendor/bin/phpunit --filter Command`, `vendor/bin/phpcbf src`.
 
-CI runs `consumer` twice: on the locked Infection, and in the `lowest-deps` job on the lowest
-version the `infection/infection` constraint admits.
-
-The pipelines and the git hooks come from `bluenostrum/plugin-captainhook`
-(`extra.captainhook.config` in `composer.json`), with the `check` and `ci` lists `composer.json` declares.
+The tools read this repository's additions from `extra.bluenostrum` in `composer.json` (`phpcs.exclude`, `phpstan.excludePaths` and `rector.skip` leaving the consumer project out, and `dependency-analyser.ignore`, each entry scoped to paths with a reason); `phpcs.xml.dist` and `phpstan.neon` are generated from them on every run and ignored by git. The pipelines and the git hooks come from `bluenostrum/plugin-captainhook`; `extra.bluenostrum.captainhook.ci` adds `composer infection`, the own script, to `ci`.
 
 | Command | Runs | Use |
 |---|---|---|
 | `composer install` | The dependencies, then the git hooks | Fresh checkout or worktree, before any pipeline |
-| `vendor/bin/bluenostrum-dev check` | Every tool in parallel; prints only failed logs and a summary line (`CHECK_VERBOSE=1` for all) | An answer without a stamp |
-| `vendor/bin/bluenostrum-dev pre-commit` | `check`, skipped when the tree is unchanged since its last pass | Once before committing; the commit hook trusts its stamp |
-| `vendor/bin/bluenostrum-dev pre-push` | `check`, same stamp rule under its own stamp | Push hook |
-| `vendor/bin/bluenostrum-dev ci` | Every tool serially, then Infection | CI, on PHP 8.5 (`.github/workflows/test.yml`) |
+| `composer verify` | `doctor`, then every tool in parallel; prints only failed logs and a summary line (`VERIFY_VERBOSE=1` for all) | An answer without a stamp |
+| `composer pre-commit` | `verify`, skipped when the tree is unchanged since its last pass | Once before committing; the commit hook trusts its stamp |
+| `composer pre-push` | `verify`, same stamp rule under its own stamp | Push hook |
+| `composer ci` | Every tool serially, then full Infection | CI, on PHP 8.5 (`.github/workflows/test.yml`) |
 
 ### Validation Loop
 
-Iterate with the scoped composer scripts, then run `vendor/bin/bluenostrum-dev pre-commit` once. Every step passes with zero errors.
+Iterate with scoped runs of the tools, then run `composer pre-commit` once. Every step passes with zero errors.
 
 ## Architecture
 
