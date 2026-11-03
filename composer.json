@@ -14,7 +14,7 @@
         "infection/infection": "^0.35"
     },
     "require-dev": {
-        "bluenostrum/plugin-captainhook": "^1.3",
+        "bluenostrum/plugin-captainhook": "^1.4",
         "bluenostrum/plugin-dependency-analyser": "^1.1",
         "ergebnis/composer-normalize": "^2.56",
         "phpunit/phpunit": "^13.4.6",
@@ -43,6 +43,20 @@
     },
     "extra": {
         "bluenostrum": {
+            "captainhook": {
+                "check": [
+                    "composer audit",
+                    "composer validate --strict",
+                    "composer normalize --dry-run",
+                    "composer lint",
+                    "composer deps",
+                    "composer consumer"
+                ],
+                "watch": [
+                    "infection.json",
+                    "tests/"
+                ]
+            },
             "dependency-analyser": {
                 "ignore": [
                     {
@@ -65,20 +79,6 @@
                     }
                 ]
             }
-        },
-        "bluenostrum-dev": {
-            "check": [
-                "composer audit",
-                "composer validate --strict",
-                "composer normalize --dry-run",
-                "composer lint",
-                "composer deps",
-                "composer consumer"
-            ],
-            "watch": [
-                "infection.json",
-                "tests/"
-            ]
         },
         "captainhook": {
             "config": "vendor/bluenostrum/plugin-captainhook/captainhook.json",
