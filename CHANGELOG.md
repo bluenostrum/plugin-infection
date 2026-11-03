@@ -9,4 +9,9 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+### Changed
+
+- The package is a Composer plugin providing `composer infection`: Infection on the installed `infection.json` over the repository's `src/`, with Xdebug in coverage mode, every thread and no progress output; `--diff` mutates only the files changed against `origin/main`. The command line is the package's, so nothing lowers the bar; a repository deletes its `infection` and `infection-diff` scripts and allows the plugin in `config.allow-plugins`. `extra.bluenostrum.plugin` declares the command for `ci` to `bluenostrum/plugin-captainhook`.
+- A repository whose other test suites need a database names the unit suite under `extra.bluenostrum.phpunit.testsuite` in `composer.json`, read by the command and by `composer phpunit`, instead of passing `--test-framework-options` itself; the command refuses a suite that is no non-empty string and runs nothing.
+
 [Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/1.1.0...HEAD

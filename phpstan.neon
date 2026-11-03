@@ -1,0 +1,6 @@
+parameters:
+    excludePaths:
+        - tests/consumer/project
+
+includes:
+    - vendor/bluenostrum/plugin-phpstan/extension.neon

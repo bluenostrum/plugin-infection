@@ -1,8 +1,8 @@
 # bluenostrum/plugin-infection
 
 The Infection standard every bluenostrum PHP repository shares, shipped as the configuration file
-Infection runs with. A repository keeps no `infection.json.dist`: its scripts point Infection at
-this package's `infection.json`.
+Infection runs with, and the `composer infection` command that runs it. A repository keeps no
+`infection.json.dist` and no `infection` script.
 
 ## Installation
 
@@ -21,31 +21,48 @@ The package is private; declare it as a VCS repository next to the other plugins
 composer require --dev bluenostrum/plugin-infection
 ```
 
-It brings `infection/infection` with it, so the repository drops its own requirement on it. Allow
-Infection's extension installer, delete `infection.json.dist`, and point the scripts at the shared
-configuration:
+It brings `infection/infection` with it, so the repository drops its own requirement on it. The
+package is a Composer plugin; allow it and Infection's extension installer, and delete
+`infection.json.dist` and the `infection` and `infection-diff` scripts, which the command replaces:
 
 ```json
 "config": {
     "allow-plugins": {
+        "bluenostrum/plugin-infection": true,
         "infection/extension-installer": true
     }
-},
-"scripts": {
-    "infection": [
-        "@putenv XDEBUG_MODE=coverage",
-        "php -d memory_limit=2G -d opcache.enable_cli=1 vendor/bin/infection --configuration=vendor/bluenostrum/plugin-infection/infection.json --threads=max --show-mutations=0 --no-progress"
-    ],
-    "infection-diff": [
-        "@putenv XDEBUG_MODE=coverage",
-        "git add --intent-to-add --all -- src",
-        "php -d memory_limit=2G -d opcache.enable_cli=1 vendor/bin/infection --configuration=vendor/bluenostrum/plugin-infection/infection.json --threads=max --show-mutations=0 --no-progress --git-diff-filter=AM --git-diff-base=origin/main --ignore-msi-with-no-mutations"
-    ]
 }
 ```
 
-A repository whose integration suite needs a database adds
-`--test-framework-options=--testsuite=unit` to both.
+## Usage
+
+```bash
+composer infection         # the whole source tree, as ci runs it
+composer infection --diff  # only the files changed against origin/main
+```
+
+The command runs Infection from the repository root on the installed `infection.json`, with Xdebug
+in coverage mode, every thread, and no progress output. `--diff` first marks new files under
+`src/` intent-to-add, so Infection sees them, and ignores the MSI when nothing changed. Nothing on
+the command line is the repository's, so nothing lowers the bar.
+
+A repository whose other test suites need a database names the suite the unit tests are under
+`extra.bluenostrum.phpunit` in `composer.json`, which `composer phpunit` reads too:
+
+```json
+"extra": {
+    "bluenostrum": {
+        "phpunit": {
+            "testsuite": "unit"
+        }
+    }
+}
+```
+
+The command refuses a `testsuite` that is no non-empty string and runs nothing.
+
+The package declares itself to `bluenostrum/plugin-captainhook` under `extra.bluenostrum.plugin`
+of its own `composer.json`, so `composer ci` runs `composer infection` last.
 
 ## The standard
 
