@@ -16,3 +16,4 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 - The repository itself takes the other tools from the sibling plugins at 2.0, as its consumers do: the scripts and the hand-written `phpcs.xml.dist`, `phpstan.neon` and `rector.php` are gone, with the consumer project left out under `extra.bluenostrum` instead; its own `infection` and `infection-diff` scripts stay.
 
 [Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/1.1.0...HEAD
+- The repository runs Psalm through `bluenostrum/plugin-psalm`: `psalm.xml` is gone, and what it added to the shared configuration lives under `extra.bluenostrum.psalm` in `composer.json`. The plugin brings Psalm 7 itself, so `vimeo/psalm` leaves `require-dev`.
