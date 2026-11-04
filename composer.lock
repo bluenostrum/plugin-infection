@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b50ade37d00776e3c7db4c394029a2de",
+    "content-hash": "a83728629fe99911ba46adb1d454ebdb",
     "packages": [
         {
             "name": "colinodell/json5",
@@ -1448,16 +1448,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v8.1.10",
+            "version": "v8.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "5b6d9b127ec27bc6db59bf65e2e37b6fe5b00083"
+                "reference": "5a315b092b81f3e920e9daea1a2ae4c66ed298b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/5b6d9b127ec27bc6db59bf65e2e37b6fe5b00083",
-                "reference": "5b6d9b127ec27bc6db59bf65e2e37b6fe5b00083",
+                "url": "https://api.github.com/repos/symfony/console/zipball/5a315b092b81f3e920e9daea1a2ae4c66ed298b9",
+                "reference": "5a315b092b81f3e920e9daea1a2ae4c66ed298b9",
                 "shasum": ""
             },
             "require": {
@@ -1524,7 +1524,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v8.1.10"
+                "source": "https://github.com/symfony/console/tree/v8.1.11"
             },
             "funding": [
                 {
@@ -1544,20 +1544,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T11:16:19+00:00"
+            "time": "2026-11-04T07:07:11+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
-            "version": "v3.8.0",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d"
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/f3202fa1b5097b0af062dc978b32ecf63404e31d",
-                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
                 "shasum": ""
             },
             "require": {
@@ -1570,7 +1570,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "autoload": {
@@ -1595,7 +1595,7 @@
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.0"
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -1615,20 +1615,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-06-05T06:23:12+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/filesystem",
-            "version": "v8.1.9",
+            "version": "v8.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/filesystem.git",
-                "reference": "43d109c803d22c00bb820ed45df250b6a8792ca2"
+                "reference": "58f57b6a33e3495f7f41e01258f1ae5ef76cccd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/43d109c803d22c00bb820ed45df250b6a8792ca2",
-                "reference": "43d109c803d22c00bb820ed45df250b6a8792ca2",
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/58f57b6a33e3495f7f41e01258f1ae5ef76cccd2",
+                "reference": "58f57b6a33e3495f7f41e01258f1ae5ef76cccd2",
                 "shasum": ""
             },
             "require": {
@@ -1666,7 +1666,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v8.1.9"
+                "source": "https://github.com/symfony/filesystem/tree/v8.1.11"
             },
             "funding": [
                 {
@@ -1686,20 +1686,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-06T20:05:50+00:00"
+            "time": "2026-11-04T08:39:20+00:00"
         },
         {
             "name": "symfony/finder",
-            "version": "v8.1.10",
+            "version": "v8.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
-                "reference": "2f4c0f26106520d82e1b71759d2fb8d32d8b7a43"
+                "reference": "a2902e479ba5691d20d51d100a715ea19ad2c837"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/finder/zipball/2f4c0f26106520d82e1b71759d2fb8d32d8b7a43",
-                "reference": "2f4c0f26106520d82e1b71759d2fb8d32d8b7a43",
+                "url": "https://api.github.com/repos/symfony/finder/zipball/a2902e479ba5691d20d51d100a715ea19ad2c837",
+                "reference": "a2902e479ba5691d20d51d100a715ea19ad2c837",
                 "shasum": ""
             },
             "require": {
@@ -1734,7 +1734,7 @@
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/finder/tree/v8.1.10"
+                "source": "https://github.com/symfony/finder/tree/v8.1.11"
             },
             "funding": [
                 {
@@ -1754,7 +1754,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-19T17:00:07+00:00"
+            "time": "2026-11-02T10:58:30+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -2238,16 +2238,16 @@
         },
         {
             "name": "symfony/service-contracts",
-            "version": "v3.8.0",
+            "version": "v3.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/service-contracts.git",
-                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257"
+                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/15e6a07ec2a2c75ceb1b21dd98105ee8456d2257",
-                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257",
+                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/052852a96fd5e5ebdb617dba22031e41a3300fb5",
+                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5",
                 "shasum": ""
             },
             "require": {
@@ -2265,7 +2265,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.7-dev"
+                    "dev-main": "3.8-dev"
                 }
             },
             "autoload": {
@@ -2301,7 +2301,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/service-contracts/tree/v3.8.0"
+                "source": "https://github.com/symfony/service-contracts/tree/v3.8.1"
             },
             "funding": [
                 {
@@ -2321,7 +2321,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-07-27T15:39:01+00:00"
+            "time": "2026-10-20T17:38:25+00:00"
         },
         {
             "name": "symfony/string",
@@ -3443,16 +3443,16 @@
         },
         {
             "name": "bluenostrum/plugin-captainhook",
-            "version": "2.1.0",
+            "version": "2.2.1",
             "source": {
                 "type": "git",
                 "url": "git@github.com:bluenostrum/plugin-captainhook.git",
-                "reference": "11fd65fb80ef7ee60d48d75f6d964f346ece325b"
+                "reference": "2a687ec5d52964c44023e01ddc1269d7db54e8df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bluenostrum/plugin-captainhook/zipball/11fd65fb80ef7ee60d48d75f6d964f346ece325b",
-                "reference": "11fd65fb80ef7ee60d48d75f6d964f346ece325b",
+                "url": "https://api.github.com/repos/bluenostrum/plugin-captainhook/zipball/2a687ec5d52964c44023e01ddc1269d7db54e8df",
+                "reference": "2a687ec5d52964c44023e01ddc1269d7db54e8df",
                 "shasum": ""
             },
             "require": {
@@ -3472,14 +3472,12 @@
                 "bluenostrum/plugin-psalm": "^1.0",
                 "bluenostrum/plugin-rector": "^2.0",
                 "composer/composer": "^2.10",
+                "composer/xdebug-handler": "^3.0.5",
                 "php-parallel-lint/php-parallel-lint": "^1.4",
                 "roave/security-advisories": "dev-latest",
                 "symfony/console": "^8.1",
                 "symfony/process": "^8.1"
             },
-            "bin": [
-                "bin/bluenostrum-dev"
-            ],
             "type": "composer-plugin",
             "extra": {
                 "bluenostrum": {
@@ -3537,10 +3535,10 @@
             ],
             "description": "Shared git hooks and the check, ci, pre-commit and pre-push pipelines for bluenostrum repositories, as Composer commands",
             "support": {
-                "source": "https://github.com/bluenostrum/plugin-captainhook/tree/2.1.0",
+                "source": "https://github.com/bluenostrum/plugin-captainhook/tree/2.2.1",
                 "issues": "https://github.com/bluenostrum/plugin-captainhook/issues"
             },
-            "time": "2026-11-04T12:14:44+00:00"
+            "time": "2026-11-04T17:26:02+00:00"
         },
         {
             "name": "bluenostrum/plugin-dependency-analyser",
@@ -3781,16 +3779,16 @@
         },
         {
             "name": "bluenostrum/plugin-phpstan",
-            "version": "2.1.0",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:bluenostrum/plugin-phpstan.git",
-                "reference": "9ecd90b5abe0fc0e182736eed006923885ec3965"
+                "reference": "6f69d229ee4af4e8ebfd6ff2903dcd56f225f53e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bluenostrum/plugin-phpstan/zipball/9ecd90b5abe0fc0e182736eed006923885ec3965",
-                "reference": "9ecd90b5abe0fc0e182736eed006923885ec3965",
+                "url": "https://api.github.com/repos/bluenostrum/plugin-phpstan/zipball/6f69d229ee4af4e8ebfd6ff2903dcd56f225f53e",
+                "reference": "6f69d229ee4af4e8ebfd6ff2903dcd56f225f53e",
                 "shasum": ""
             },
             "require": {
@@ -3807,13 +3805,13 @@
                 "tomasvotruba/type-coverage": "^2.5"
             },
             "require-dev": {
-                "bluenostrum/plugin-captainhook": "^2.0",
-                "bluenostrum/plugin-dependency-analyser": "^2.1",
+                "bluenostrum/plugin-captainhook": "^2.1",
+                "bluenostrum/plugin-dependency-analyser": "^2.2",
                 "bluenostrum/plugin-infection": "^2.0",
-                "bluenostrum/plugin-phpcs": "^2.0",
-                "bluenostrum/plugin-phpunit": "^1.0",
-                "bluenostrum/plugin-psalm": "^1.0",
-                "bluenostrum/plugin-rector": "^2.0",
+                "bluenostrum/plugin-phpcs": "^2.1",
+                "bluenostrum/plugin-phpunit": "^1.1",
+                "bluenostrum/plugin-psalm": "^1.1",
+                "bluenostrum/plugin-rector": "^2.1",
                 "composer/composer": "^2.10",
                 "doctrine/orm": "^3.7",
                 "nikic/php-parser": "^5.9",
@@ -3859,39 +3857,17 @@
                                     "webmozart/assert"
                                 ],
                                 "reason": "The Webmozart rules match the class in the analysed code and name it only through ::class, which never autoloads it."
-                            },
-                            {
-                                "errors": [
-                                    "unknown-class",
-                                    "shadow-dependency"
-                                ],
-                                "paths": [
-                                    "tests/Rule/Fixture"
-                                ],
-                                "reason": "The code the rule tests analyse, never run: it names vendors and classes that do not exist, miscases names on purpose, and uses extensions and packages only to give the rules something to report."
                             }
                         ]
                     },
-                    "phpcs": {
-                        "exclude": [
-                            {
-                                "paths": [
-                                    "tests/Rule/Fixture"
-                                ],
-                                "reason": "The rule fixtures hold the code the rules report; they are not code to style."
-                            }
-                        ]
-                    },
-                    "phpstan": {
-                        "excludePaths": [
-                            {
-                                "paths": [
-                                    "tests/Rule/Fixture"
-                                ],
-                                "reason": "The rule fixtures hold the code the rules report; they are not code to analyse."
-                            }
-                        ]
-                    },
+                    "exclude": [
+                        {
+                            "paths": [
+                                "tests/Rule/Fixture"
+                            ],
+                            "reason": "The code the rule tests analyse, never run: it names classes that do not exist, miscases names on purpose, and uses packages and extensions only to give the rules something to report."
+                        }
+                    ],
                     "phpunit": {
                         "ini": {
                             "zend.assertions": "0"
@@ -3900,9 +3876,6 @@
                             "rules": {
                                 "directories": [
                                     "tests"
-                                ],
-                                "exclude": [
-                                    "tests/Rule/Fixture"
                                 ]
                             }
                         }
@@ -3911,35 +3884,6 @@
                         "settings": "phpstan",
                         "verify": [
                             "phpstan"
-                        ]
-                    },
-                    "psalm": {
-                        "ignoreFiles": [
-                            {
-                                "paths": [
-                                    "tests/Rule/Fixture"
-                                ],
-                                "reason": "The rule fixtures hold the code the rules report; they are not code to analyse."
-                            }
-                        ]
-                    },
-                    "rector": {
-                        "skip": [
-                            {
-                                "paths": [
-                                    "tests/Rule/Fixture/*"
-                                ],
-                                "reason": "The rule fixtures hold the code the rules report; they are not code to rewrite."
-                            },
-                            {
-                                "paths": [
-                                    "src/Rule/BuiltInSensitiveParameters.php"
-                                ],
-                                "reason": "The generated lookup keys are lowercased Class::method strings, not class references.",
-                                "rules": [
-                                    "Rector\\CodingStyle\\Rector\\String_\\UseClassKeywordForClassNameResolutionRector"
-                                ]
-                            }
                         ]
                     }
                 },
@@ -3981,10 +3925,10 @@
             ],
             "description": "Custom PHPStan rules for bluenostrum architecture enforcement, with the composer phpstan command",
             "support": {
-                "source": "https://github.com/bluenostrum/plugin-phpstan/tree/2.1.0",
+                "source": "https://github.com/bluenostrum/plugin-phpstan/tree/2.3.0",
                 "issues": "https://github.com/bluenostrum/plugin-phpstan/issues"
             },
-            "time": "2026-11-04T12:16:58+00:00"
+            "time": "2026-11-04T17:26:39+00:00"
         },
         {
             "name": "bluenostrum/plugin-phpunit",
@@ -6119,21 +6063,21 @@
         },
         {
             "name": "league/uri",
-            "version": "7.9.1",
+            "version": "7.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/uri.git",
-                "reference": "40403f5c3141457a61f7f1aba6706e8fa4a0ece5"
+                "reference": "be89e2382e37acdef232259071ade5180821397b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/uri/zipball/40403f5c3141457a61f7f1aba6706e8fa4a0ece5",
-                "reference": "40403f5c3141457a61f7f1aba6706e8fa4a0ece5",
+                "url": "https://api.github.com/repos/thephpleague/uri/zipball/be89e2382e37acdef232259071ade5180821397b",
+                "reference": "be89e2382e37acdef232259071ade5180821397b",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
-                "league/uri-interfaces": "^7.9.1",
+                "league/uri-interfaces": "^7.10.0",
                 "php": "^8.1",
                 "psr/http-factory": "^1"
             },
@@ -6206,7 +6150,7 @@
                 "docs": "https://uri.thephpleague.com",
                 "forum": "https://thephpleague.slack.com",
                 "issues": "https://github.com/thephpleague/uri-src/issues",
-                "source": "https://github.com/thephpleague/uri/tree/7.9.1"
+                "source": "https://github.com/thephpleague/uri/tree/7.10.0"
             },
             "funding": [
                 {
@@ -6214,20 +6158,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-27T07:14:23+00:00"
+            "time": "2026-11-04T12:45:07+00:00"
         },
         {
             "name": "league/uri-interfaces",
-            "version": "7.9.1",
+            "version": "7.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/uri-interfaces.git",
-                "reference": "994300a79e17f179112dc259f8df0c4de982f736"
+                "reference": "ea66240cff4ae9a56ce85d577a04d038b771e51c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/uri-interfaces/zipball/994300a79e17f179112dc259f8df0c4de982f736",
-                "reference": "994300a79e17f179112dc259f8df0c4de982f736",
+                "url": "https://api.github.com/repos/thephpleague/uri-interfaces/zipball/ea66240cff4ae9a56ce85d577a04d038b771e51c",
+                "reference": "ea66240cff4ae9a56ce85d577a04d038b771e51c",
                 "shasum": ""
             },
             "require": {
@@ -6290,7 +6234,7 @@
                 "docs": "https://uri.thephpleague.com",
                 "forum": "https://thephpleague.slack.com",
                 "issues": "https://github.com/thephpleague/uri-src/issues",
-                "source": "https://github.com/thephpleague/uri-interfaces/tree/7.9.1"
+                "source": "https://github.com/thephpleague/uri-interfaces/tree/7.10.0"
             },
             "funding": [
                 {
@@ -6298,7 +6242,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-27T07:14:23+00:00"
+            "time": "2026-11-04T12:45:07+00:00"
         },
         {
             "name": "localheinz/diff",
