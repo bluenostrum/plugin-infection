@@ -15,13 +15,13 @@
         "infection/infection": "^0.35"
     },
     "require-dev": {
-        "bluenostrum/plugin-captainhook": "^2.0",
-        "bluenostrum/plugin-dependency-analyser": "^2.1",
-        "bluenostrum/plugin-phpcs": "^2.0",
-        "bluenostrum/plugin-phpstan": "^2.0",
-        "bluenostrum/plugin-phpunit": "^1.0",
-        "bluenostrum/plugin-psalm": "^1.0",
-        "bluenostrum/plugin-rector": "^2.0",
+        "bluenostrum/plugin-captainhook": "^2.1",
+        "bluenostrum/plugin-dependency-analyser": "^2.2",
+        "bluenostrum/plugin-phpcs": "^2.1",
+        "bluenostrum/plugin-phpstan": "^2.1",
+        "bluenostrum/plugin-phpunit": "^1.1",
+        "bluenostrum/plugin-psalm": "^1.1",
+        "bluenostrum/plugin-rector": "^2.1",
         "composer/composer": "^2.10",
         "php-parallel-lint/php-parallel-lint": "^1.4",
         "roave/security-advisories": "dev-latest",
@@ -100,15 +100,6 @@
                 "ignore": [
                     {
                         "errors": [
-                            "unknown-class"
-                        ],
-                        "paths": [
-                            "tests/consumer/project"
-                        ],
-                        "reason": "The consumer project loads its class from the copy Infection mutates, not through this repository's autoloader."
-                    },
-                    {
-                        "errors": [
                             "unused-dependency"
                         ],
                         "packages": [
@@ -118,26 +109,14 @@
                     }
                 ]
             },
-            "phpcs": {
-                "exclude": [
-                    {
-                        "paths": [
-                            "tests/consumer/project"
-                        ],
-                        "reason": "The consumer project is a fixture Infection runs on, not code to style."
-                    }
-                ]
-            },
-            "phpstan": {
-                "excludePaths": [
-                    {
-                        "paths": [
-                            "tests/consumer/project"
-                        ],
-                        "reason": "The consumer project is a fixture Infection runs on, not code to analyse."
-                    }
-                ]
-            },
+            "exclude": [
+                {
+                    "paths": [
+                        "tests/consumer/project"
+                    ],
+                    "reason": "The project Infection runs on in the tests: it loads its class from the copy Infection mutates, not through this repository's autoloader."
+                }
+            ],
             "phpunit": {
                 "ini": {
                     "zend.assertions": "0"
@@ -153,26 +132,6 @@
             "plugin": {
                 "ci": [
                     "infection"
-                ]
-            },
-            "psalm": {
-                "ignoreFiles": [
-                    {
-                        "paths": [
-                            "tests/consumer/project"
-                        ],
-                        "reason": "The consumer project is a fixture Infection runs on, not code to analyse."
-                    }
-                ]
-            },
-            "rector": {
-                "skip": [
-                    {
-                        "paths": [
-                            "tests/consumer/project/*"
-                        ],
-                        "reason": "The consumer project is a fixture Infection runs on, not code to rewrite."
-                    }
                 ]
             }
         },
