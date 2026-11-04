@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Stands in for the var/phpunit.xml bluenostrum/plugin-phpunit writes in a consumer project:
+     the file sits one level below the root, so every project path is written "../". -->
 <phpunit
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.4/phpunit.xsd"
-    bootstrap="tests/bootstrap.php"
-    cacheDirectory="var/phpunit"
+    bootstrap="../tests/bootstrap.php"
+    cacheDirectory="phpunit"
     colors="true"
     requireCoverageMetadata="true"
     failOnRisky="true"
     failOnWarning="true">
   <testsuites>
     <testsuite name="unit">
-      <directory>tests</directory>
+      <directory>../tests</directory>
     </testsuite>
   </testsuites>
   <source>
     <include>
-      <directory>src</directory>
+      <directory>../src</directory>
     </include>
   </source>
 </phpunit>

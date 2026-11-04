@@ -48,6 +48,6 @@
     "minMsi": 100,
     "minCoveredMsi": 100,
     "phpUnit": {
-        "configDir": "../../.."
+        "configDir": "../../../var"
     }
 }

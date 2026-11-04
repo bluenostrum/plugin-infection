@@ -2,7 +2,9 @@
 # Runs Infection with the shipped infection.json on a consumer project, laid
 # out the way a consumer installs this package: the configuration under
 # vendor/bluenostrum/plugin-infection/, so its ../../.. paths resolve to the
-# project root. Infection validates the configuration against its schema as it
+# project root, and PHPUnit on var/phpunit.xml, which the project carries in the
+# shape bluenostrum/plugin-phpunit writes it, since that package is not installed
+# here. Infection validates the configuration against its schema as it
 # loads it, then must reach the configuration's MSI on the project's one class.
 set -euo pipefail
 

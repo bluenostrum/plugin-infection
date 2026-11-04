@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Stands in for Composer in the command tests. "composer phpunit --write-configuration" copies the
+// var/phpunit.xml bluenostrum/plugin-phpunit would write (the consumer fixture's) into the working
+// directory, and logs how it was reached to composer.log; FAKE_COMPOSER_FAILS makes it fail.
+// "composer config bin-dir", which Infection asks to find PHPUnit, answers as Composer does.
+
+$arguments = array_slice($argv, 1);
+
+if ($arguments === ['config', 'bin-dir']) {
+    echo "vendor/bin\n";
+
+    exit(0);
+}
+
+file_put_contents(
+    'composer.log',
+    sprintf("%s %s\n", basename(dirname($argv[0])) . '/' . basename($argv[0]), implode(' ', $arguments)),
+    FILE_APPEND,
+);
+
+if (getenv('FAKE_COMPOSER_FAILS') === '1') {
+    fwrite(STDERR, "extra.bluenostrum.phpunit is refused.\n");
+
+    exit(3);
+}
+
+if ($arguments !== ['phpunit', '--write-configuration']) {
+    exit(1);
+}
+
+if (! is_dir('var')) {
+    mkdir('var');
+}
+
+copy(__DIR__ . '/../../consumer/project/var/phpunit.xml', 'var/phpunit.xml');

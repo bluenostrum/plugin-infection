@@ -21,7 +21,10 @@ The package is private; declare it as a VCS repository next to the other plugins
 composer require --dev bluenostrum/plugin-infection
 ```
 
-It brings `infection/infection` with it, so the repository drops its own requirement on it. The
+It brings `infection/infection` with it, so the repository drops its own requirement on it.
+Infection runs PHPUnit on the `var/phpunit.xml` that `bluenostrum/plugin-phpunit` writes, so the
+repository needs that plugin too (`bluenostrum/plugin-captainhook` requires it wherever there is PHP
+code); a root `phpunit.xml.dist` is not read. The
 package is a Composer plugin; allow it and Infection's extension installer, and delete
 `infection.json.dist` and the `infection` and `infection-diff` scripts, which the command replaces:
 
@@ -41,8 +44,10 @@ composer infection         # the whole source tree, as ci runs it
 composer infection --diff  # only the files changed against origin/main
 ```
 
-The command runs Infection from the repository root on the installed `infection.json`, with Xdebug
-in coverage mode, every thread, and no progress output. `--diff` first marks new files under
+The command first has Composer write `var/phpunit.xml` (`composer phpunit --write-configuration`,
+through the Composer running it) and stops with its exit code when that fails. It then runs
+Infection from the repository root on the installed `infection.json`, whose `phpUnit.configDir`
+points at `var/`, with Xdebug in coverage mode, every thread, and no progress output. `--diff` first marks new files under
 `src/` intent-to-add, so Infection sees them, and ignores the MSI when nothing changed. Nothing on
 the command line is the repository's, so nothing lowers the bar.
 

@@ -25,8 +25,10 @@ use const PHP_BINARY;
 /**
  * composer infection: Infection on the shared configuration over the project's src/, with Xdebug
  * in coverage mode, on the test suite extra.bluenostrum.phpunit.testsuite names when the project
- * sets one; --diff mutates only the files changed against origin/main. The command line is the
- * package's: the project adds nothing to it, so nothing lowers the bar.
+ * sets one; --diff mutates only the files changed against origin/main. Infection runs PHPUnit on
+ * the var/phpunit.xml bluenostrum/plugin-phpunit writes, which the command has Composer write
+ * first. The command line is the package's: the project adds nothing to it, so nothing lowers the
+ * bar.
  */
 #[AsCommand(
     name: 'infection',
@@ -48,6 +50,14 @@ final class InfectionCommand extends BaseCommand
     private function binary(mixed $binDir): string
     {
         return $this->string($binDir, 'vendor/bin') . '/infection';
+    }
+
+    /** The Composer executable running this command, which Composer names in COMPOSER_BINARY. */
+    private function composer(): string
+    {
+        $binary = Platform::getEnv('COMPOSER_BINARY');
+
+        return is_string($binary) && $binary !== '' ? $binary : 'composer';
     }
 
     /** The shipped configuration: the installed copy, or the package's own. */
@@ -88,9 +98,19 @@ final class InfectionCommand extends BaseCommand
             return Command::INVALID;
         }
 
-        Platform::putEnv('XDEBUG_MODE', 'coverage');
-
         $executor = new ProcessExecutor($this->getIO());
+
+        $written = $executor->executeTty([$this->composer(), 'phpunit', '--write-configuration']);
+
+        if ($written !== 0) {
+            $this->getIO()->writeError(
+                '<error>var/phpunit.xml could not be written: composer phpunit --write-configuration failed.</error>',
+            );
+
+            return $written;
+        }
+
+        Platform::putEnv('XDEBUG_MODE', 'coverage');
 
         $diff = $input->getOption('diff') === true;
 
