@@ -19,11 +19,11 @@
         "bluenostrum/plugin-dependency-analyser": "^2.0",
         "bluenostrum/plugin-phpcs": "^2.0",
         "bluenostrum/plugin-phpstan": "^2.0",
+        "bluenostrum/plugin-phpunit": "^1.0",
         "bluenostrum/plugin-psalm": "^1.0",
         "bluenostrum/plugin-rector": "^2.0",
         "composer/composer": "^2.10",
         "php-parallel-lint/php-parallel-lint": "^1.4",
-        "phpunit/phpunit": "^13.4.6",
         "roave/security-advisories": "dev-latest",
         "symfony/process": "^8.1"
     },
@@ -57,6 +57,11 @@
             "name": "plugin-psalm",
             "type": "vcs",
             "url": "https://github.com/bluenostrum/plugin-psalm"
+        },
+        {
+            "name": "plugin-phpunit",
+            "type": "vcs",
+            "url": "https://github.com/bluenostrum/plugin-phpunit"
         }
     ],
     "autoload": {
@@ -71,12 +76,7 @@
     },
     "config": {
         "allow-plugins": {
-            "bluenostrum/plugin-captainhook": true,
-            "bluenostrum/plugin-dependency-analyser": true,
-            "bluenostrum/plugin-phpcs": true,
-            "bluenostrum/plugin-phpstan": true,
-            "bluenostrum/plugin-psalm": true,
-            "bluenostrum/plugin-rector": true,
+            "bluenostrum/plugin-*": true,
             "captainhook/captainhook-phar": true,
             "captainhook/plugin-composer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
@@ -162,6 +162,19 @@
                     }
                 ]
             },
+            "phpunit": {
+                "ini": {
+                    "zend.assertions": "0"
+                },
+                "testsuites": {
+                    "plugin": {
+                        "directories": [
+                            "tests/Composer"
+                        ],
+                        "suffix": "Test.php"
+                    }
+                }
+            },
             "plugin": {
                 "ci": [
                     "infection"
@@ -202,16 +215,18 @@
         ],
         "infection": [
             "Composer\\Config::disableProcessTimeout",
+            "@composer phpunit --write-configuration",
             "@putenv XDEBUG_MODE=coverage",
             "mkdir -p vendor/bluenostrum/plugin-infection",
-            "php -r 'file_put_contents(\"vendor/bluenostrum/plugin-infection/infection.json\", json_encode(array_replace_recursive(json_decode(file_get_contents(\"infection.json\"), true), [\"phpUnit\" => [\"configDir\" => \"../../..\"]]), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'",
+            "cp infection.json vendor/bluenostrum/plugin-infection/infection.json",
             "php -d memory_limit=2G -d opcache.enable_cli=1 vendor/bin/infection --configuration=vendor/bluenostrum/plugin-infection/infection.json --threads=max --show-mutations=0 --no-progress"
         ],
         "infection-diff": [
             "Composer\\Config::disableProcessTimeout",
+            "@composer phpunit --write-configuration",
             "@putenv XDEBUG_MODE=coverage",
             "mkdir -p vendor/bluenostrum/plugin-infection",
-            "php -r 'file_put_contents(\"vendor/bluenostrum/plugin-infection/infection.json\", json_encode(array_replace_recursive(json_decode(file_get_contents(\"infection.json\"), true), [\"phpUnit\" => [\"configDir\" => \"../../..\"]]), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'",
+            "cp infection.json vendor/bluenostrum/plugin-infection/infection.json",
             "git add --intent-to-add --all -- src",
             "php -d memory_limit=2G -d opcache.enable_cli=1 vendor/bin/infection --configuration=vendor/bluenostrum/plugin-infection/infection.json --threads=max --show-mutations=0 --no-progress --git-diff-filter=AM --git-diff-base=origin/main --ignore-msi-with-no-mutations"
         ]

@@ -31,7 +31,7 @@ package is a Composer plugin; allow it and Infection's extension installer, and 
 ```json
 "config": {
     "allow-plugins": {
-        "bluenostrum/plugin-infection": true,
+        "bluenostrum/plugin-*": true,
         "infection/extension-installer": true
     }
 }
