@@ -170,8 +170,7 @@
                     "plugin": {
                         "directories": [
                             "tests/Composer"
-                        ],
-                        "suffix": "Test.php"
+                        ]
                     }
                 }
             },
