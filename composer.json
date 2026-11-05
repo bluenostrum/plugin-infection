@@ -12,6 +12,7 @@
     "require": {
         "php": "^8.5.12",
         "composer-plugin-api": "^2.6",
+        "bluenostrum/plugin-composer": "^1.1",
         "infection/infection": "^0.35"
     },
     "require-dev": {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bluenostrum\Infection\Composer;
 
+use Bluenostrum\Composer\Values;
 use Composer\Command\BaseCommand;
 use Composer\Util\Platform;
 use Composer\Util\ProcessExecutor;
@@ -19,7 +20,6 @@ use function array_map;
 use function array_values;
 use function explode;
 use function implode;
-use function is_array;
 use function is_file;
 use function is_string;
 use function sprintf;
@@ -55,7 +55,7 @@ final class InfectionCommand extends BaseCommand
     /** The Infection executable under Composer's bin directory. */
     private function binary(mixed $binDir): string
     {
-        return $this->string($binDir, 'vendor/bin') . '/infection';
+        return (Values::string($binDir) ?? 'vendor/bin') . '/infection';
     }
 
     /** The Composer executable running this command, which Composer names in COMPOSER_BINARY. */
@@ -69,7 +69,7 @@ final class InfectionCommand extends BaseCommand
     /** The shipped configuration: the installed copy, or the package's own. */
     private function configuration(mixed $vendorDir): string
     {
-        $installed = $this->string($vendorDir, 'vendor') . self::INSTALLED;
+        $installed = (Values::string($vendorDir) ?? 'vendor') . self::INSTALLED;
 
         return is_file($installed) ? $installed : self::OWN;
     }
@@ -175,7 +175,7 @@ final class InfectionCommand extends BaseCommand
         }
 
         $untracked = array_values(array_filter(
-            explode("\0", $this->string($output, '')),
+            explode("\0", Values::string($output) ?? ''),
             static fn (string $path): bool => $path !== '',
         ));
 
@@ -184,12 +184,6 @@ final class InfectionCommand extends BaseCommand
         }
 
         return $executor->execute(['git', 'add', '--intent-to-add', '--', ...$untracked]) === 0 ? $untracked : null;
-    }
-
-    /** @return array<mixed> the value when it is an array, else none */
-    private function map(mixed $value): array
-    {
-        return is_array($value) ? $value : [];
     }
 
     /**
@@ -222,12 +216,6 @@ final class InfectionCommand extends BaseCommand
         return Command::FAILURE;
     }
 
-    /** The value when it is a string, else the default. */
-    private function string(mixed $value, string $default): string
-    {
-        return is_string($value) ? $value : $default;
-    }
-
     /**
      * The test suite the project names, null when it names none, false when the setting is no
      * non-empty string.
@@ -236,13 +224,13 @@ final class InfectionCommand extends BaseCommand
      */
     private function testsuite(array $extra): string|false|null
     {
-        $phpunit = $this->map($this->map($extra['bluenostrum'] ?? null)['phpunit'] ?? null);
+        $phpunit = Values::map(Values::map($extra['bluenostrum'] ?? null)['phpunit'] ?? null);
 
         if (($phpunit['testsuite'] ?? null) === null) {
             return null;
         }
 
-        $testsuite = $this->string($phpunit['testsuite'], '');
+        $testsuite = Values::string($phpunit['testsuite']) ?? '';
 
         return trim($testsuite) === '' ? false : trim($testsuite);
     }

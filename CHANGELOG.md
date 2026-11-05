@@ -9,6 +9,10 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+### Changed
+
+- The package requires `bluenostrum/plugin-composer` `^1.1` at run time and reads the root package's settings and Composer's configuration through its `Values`, in place of its own copies; nothing read changes.
+
 ### Fixed
 
 - `composer infection --diff` no longer leaves the new `src/` files intent-to-add in the index: it takes back out exactly the entries it added once Infection finishes, leaving the user's own entries alone, and fails, instead of running on, when git cannot mark or unmark them.

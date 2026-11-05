@@ -6,7 +6,9 @@ This file provides guidance to AI coding agents when working with code in this r
 
 This is the shared Infection package (`bluenostrum/plugin-infection`): the mutation testing standard
 every bluenostrum PHP repository shares, shipped as `infection.json`, and the Composer plugin whose
-`composer infection` command runs Infection with it. `README.md` documents the consumer side.
+`composer infection` command runs Infection with it. Its one runtime bluenostrum dependency is
+`bluenostrum/plugin-composer`, whose `Values` the command reads `composer.json` and Composer's
+configuration with. `README.md` documents the consumer side.
 
 ## Commands
 
