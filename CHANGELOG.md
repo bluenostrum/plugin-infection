@@ -9,6 +9,10 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+### Fixed
+
+- `composer infection --diff` no longer leaves the new `src/` files intent-to-add in the index: it takes back out exactly the entries it added once Infection finishes, leaving the user's own entries alone, and fails, instead of running on, when git cannot mark or unmark them.
+
 ## [2.0.0] - 2026-11-04
 
 ### Changed

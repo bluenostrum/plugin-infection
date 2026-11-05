@@ -49,7 +49,9 @@ The command first has Composer write `var/phpunit.xml` (`composer phpunit --writ
 through the Composer running it) and stops with its exit code when that fails. It then runs
 Infection from the repository root on the installed `infection.json`, whose `phpUnit.configDir`
 points at `var/`, with Xdebug in coverage mode, every thread, and no progress output. `--diff` first marks new files under
-`src/` intent-to-add, so Infection sees them, and ignores the MSI when nothing changed. Nothing on
+`src/` intent-to-add, so Infection sees them, takes them back out of the index after the run,
+leaving entries you made untouched, and ignores the MSI when nothing changed; it fails when git
+cannot mark or unmark them. Nothing on
 the command line is the repository's, so nothing lowers the bar.
 
 A repository whose other test suites need a database names the suite the unit tests are under

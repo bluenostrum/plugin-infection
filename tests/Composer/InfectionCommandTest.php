@@ -42,6 +42,50 @@ final class InfectionCommandTest extends TestCase
     /** How the fake Composer logs the call that writes var/phpunit.xml, reached through PATH. */
     private const string WRITTEN = "bin/composer phpunit --write-configuration\n";
 
+    /** @param list<string> $arguments */
+    private function git(TemporaryProject $project, array $arguments): Process
+    {
+        $process = new Process(
+            [
+                'git',
+                '-c',
+                'user.name=Test',
+                '-c',
+                'user.email=test@example.com',
+                '-c',
+                'commit.gpgsign=false',
+                ...$arguments,
+            ],
+            $project->root,
+            ['GIT_CEILING_DIRECTORIES' => dirname($project->root)],
+        );
+
+        $process->mustRun();
+
+        return $process;
+    }
+
+    /**
+     * A git repository whose origin/main holds the project less its sources, so every src/ file is
+     * new against it.
+     */
+    private function gitProject(): TemporaryProject
+    {
+        $project = $this->project();
+
+        $project->write('.gitignore', "/vendor/\n/var/\n/composer.log\n/infection.log\n");
+
+        $this->git($project, ['init', '--quiet']);
+
+        $this->git($project, ['add', '--', '.gitignore', 'composer.json', 'tests']);
+
+        $this->git($project, ['commit', '--quiet', '--no-verify', '--message=Start']);
+
+        $this->git($project, ['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+
+        return $project;
+    }
+
     /**
      * @param list<string>                $arguments
      * @param array<string, string|false> $environment
@@ -120,6 +164,90 @@ final class InfectionCommandTest extends TestCase
         Assert::assertSame(
             "tools/composer-binary phpunit --write-configuration\n" . self::WRITTEN,
             file_get_contents($project->root . '/composer.log'),
+        );
+    }
+
+    #[TestDox('with --diff, fails running no Infection outside a git repository')]
+    public function testDiffFailsOutsideAGitRepository(): void
+    {
+        $project = $this->project();
+
+        $process = $this->infection($project, ['--diff'], ['GIT_CEILING_DIRECTORIES' => dirname($project->root)]);
+
+        Assert::assertSame(1, $process->getExitCode());
+
+        Assert::assertStringContainsString(
+            'The new src/ files could not be marked intent-to-add for --diff.',
+            $process->getErrorOutput(),
+        );
+
+        Assert::assertStringNotContainsString('Mutation Score', $process->getOutput());
+    }
+
+    #[TestDox('with --diff, fails naming the entries to remove when it cannot take them back out of the index')]
+    public function testDiffFailsWhenTheIndexCannotBeRestored(): void
+    {
+        $project = $this->gitProject();
+
+        $bootstrap = (string) file_get_contents(self::CONSUMER . '/tests/bootstrap.php');
+
+        $project->write('tests/bootstrap.php', $bootstrap . "\ntouch(__DIR__ . '/../.git/index.lock');\n");
+
+        $process = $this->infection($project, ['--diff'], ['GIT_CEILING_DIRECTORIES' => dirname($project->root)]);
+
+        Assert::assertSame(1, $process->getExitCode(), $process->getOutput() . $process->getErrorOutput());
+
+        Assert::assertStringContainsString(self::PASSED, $process->getOutput());
+
+        Assert::assertStringContainsString(
+            "The intent-to-add entries could not be removed from the index: run git rm --cached -- 'src/Age.php'",
+            $process->getErrorOutput(),
+        );
+    }
+
+    #[TestDox('with --diff, fails running no Infection when the new src/ files cannot be marked intent-to-add')]
+    public function testDiffFailsWhenTheNewFilesCannotBeMarked(): void
+    {
+        $project = $this->gitProject();
+
+        $project->write('.git/index.lock', '');
+
+        $process = $this->infection($project, ['--diff'], ['GIT_CEILING_DIRECTORIES' => dirname($project->root)]);
+
+        Assert::assertSame(1, $process->getExitCode());
+
+        Assert::assertStringContainsString(
+            'The new src/ files could not be marked intent-to-add for --diff.',
+            $process->getErrorOutput(),
+        );
+
+        Assert::assertStringNotContainsString('Mutation Score', $process->getOutput());
+    }
+
+    #[TestDox('with --diff, mutates the new src/ files and leaves the index as it found it')]
+    public function testDiffLeavesTheIndexAsItFoundIt(): void
+    {
+        $project = $this->gitProject();
+
+        $project->write('src/A.php');
+
+        $project->write('src/[A].php');
+
+        $project->write('src/Intended.php');
+
+        $this->git($project, ['add', '--', 'src/A.php']);
+
+        $this->git($project, ['add', '--intent-to-add', '--', 'src/Intended.php']);
+
+        $process = $this->infection($project, ['--diff'], ['GIT_CEILING_DIRECTORIES' => dirname($project->root)]);
+
+        Assert::assertSame(0, $process->getExitCode(), $process->getOutput() . $process->getErrorOutput());
+
+        Assert::assertStringContainsString(self::PASSED, $process->getOutput());
+
+        Assert::assertSame(
+            "A  src/A.php\n A src/Intended.php\n?? src/Age.php\n?? src/[A].php\n",
+            $this->git($project, ['status', '--porcelain', '--', 'src'])->getOutput(),
         );
     }
 

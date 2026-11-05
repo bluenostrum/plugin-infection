@@ -14,6 +14,11 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+use function array_filter;
+use function array_map;
+use function array_values;
+use function explode;
+use function implode;
 use function is_array;
 use function is_file;
 use function is_string;
@@ -25,7 +30,8 @@ use const PHP_BINARY;
 /**
  * composer infection: Infection on the shared configuration over the project's src/, with Xdebug
  * in coverage mode, on the test suite extra.bluenostrum.phpunit.testsuite names when the project
- * sets one; --diff mutates only the files changed against origin/main. Infection runs PHPUnit on
+ * sets one; --diff mutates only the files changed against origin/main, new src/ files included,
+ * which it marks intent-to-add for the run and takes back out of the index after. Infection runs PHPUnit on
  * the var/phpunit.xml bluenostrum/plugin-phpunit writes, which the command has Composer write
  * first. The command line is the package's: the project adds nothing to it, so nothing lowers the
  * bar.
@@ -114,8 +120,14 @@ final class InfectionCommand extends BaseCommand
 
         $diff = $input->getOption('diff') === true;
 
-        if ($diff) {
-            $executor->execute(['git', 'add', '--intent-to-add', '--all', '--', 'src']);
+        $added = $diff ? $this->intendToAdd($executor) : [];
+
+        if ($added === null) {
+            $this->getIO()->writeError(
+                '<error>The new src/ files could not be marked intent-to-add for --diff.</error>',
+            );
+
+            return Command::FAILURE;
         }
 
         $command = [
@@ -144,13 +156,70 @@ final class InfectionCommand extends BaseCommand
             ];
         }
 
-        return $executor->executeTty($command);
+        return $this->mutate($executor, $command, $added);
+    }
+
+    /**
+     * Marks the untracked src/ files intent-to-add, so the diff Infection takes against the working
+     * tree shows them, and returns them for the command to take back out of the index; null when git
+     * fails. Entries the index already holds are not touched.
+     *
+     * @return list<non-empty-string>|null
+     */
+    private function intendToAdd(ProcessExecutor $executor): array|null
+    {
+        $listed = $executor->execute(['git', 'ls-files', '-z', '--others', '--exclude-standard', '--', 'src'], $output);
+
+        if ($listed !== 0) {
+            return null;
+        }
+
+        $untracked = array_values(array_filter(
+            explode("\0", $this->string($output, '')),
+            static fn (string $path): bool => $path !== '',
+        ));
+
+        if ($untracked === []) {
+            return [];
+        }
+
+        return $executor->execute(['git', 'add', '--intent-to-add', '--', ...$untracked]) === 0 ? $untracked : null;
     }
 
     /** @return array<mixed> the value when it is an array, else none */
     private function map(mixed $value): array
     {
         return is_array($value) ? $value : [];
+    }
+
+    /**
+     * Runs Infection, then takes the entries the command marked intent-to-add back out of the
+     * index, failing when they stay.
+     *
+     * @param non-empty-list<string> $command
+     * @param list<non-empty-string> $added
+     */
+    private function mutate(ProcessExecutor $executor, array $command, array $added): int
+    {
+        try {
+            $status = $executor->executeTty($command);
+        } finally {
+            $restored = $added === []
+                || $executor->execute(['git', '--literal-pathspecs', 'rm', '--cached', '--quiet', '--', ...$added])
+                    === 0;
+        }
+
+        if ($restored) {
+            return $status;
+        }
+
+        $this->getIO()->writeError(sprintf(
+            '<error>The intent-to-add entries could not be removed from the index: run git rm --cached -- %s'
+            . '</error>',
+            implode(' ', array_map(ProcessExecutor::escape(...), $added)),
+        ));
+
+        return Command::FAILURE;
     }
 
     /** The value when it is a string, else the default. */
