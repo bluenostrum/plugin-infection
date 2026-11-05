@@ -9,6 +9,8 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-11-05
+
 ### Changed
 
 - The package requires `bluenostrum/plugin-composer` `^1.1` at run time and reads the root package's settings and Composer's configuration through its `Values`, in place of its own copies; nothing read changes.
@@ -28,5 +30,6 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 - Infection runs PHPUnit on the `var/phpunit.xml` that `bluenostrum/plugin-phpunit` writes: the command has Composer write it first (`composer phpunit --write-configuration`, through the Composer running the command) and stops with its exit code when that fails, and the shipped `infection.json` points `phpUnit.configDir` at `var/`. A repository therefore needs `bluenostrum/plugin-phpunit`, which `bluenostrum/plugin-captainhook` requires wherever there is PHP code; a root `phpunit.xml.dist` is no longer read.
 - The repository runs PHPUnit through `bluenostrum/plugin-phpunit`: `phpunit.xml.dist` is gone, its suites and settings live under `extra.bluenostrum.phpunit` in `composer.json`, and the plugin brings PHPUnit itself, so `phpunit/phpunit` leaves `require-dev`.
 
-[Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/2.0.1...HEAD
+[2.0.1]: https://github.com/bluenostrum/plugin-infection/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/bluenostrum/plugin-infection/compare/1.1.0...2.0.0
