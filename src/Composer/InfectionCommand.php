@@ -15,9 +15,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-use function array_filter;
 use function array_map;
-use function array_values;
 use function explode;
 use function implode;
 use function is_file;
@@ -51,6 +49,12 @@ final class InfectionCommand extends BaseCommand
     private const string OWN = __DIR__ . '/../../infection.json';
 
     private const string TESTSUITE = 'extra.bluenostrum.phpunit.testsuite';
+
+    /** @param ProcessExecutor|null $executor What runs Composer, git and Infection; Composer's own when null. */
+    public function __construct(private readonly ProcessExecutor|null $executor = null)
+    {
+        parent::__construct();
+    }
 
     /** The Infection executable under Composer's bin directory. */
     private function binary(mixed $binDir): string
@@ -104,7 +108,7 @@ final class InfectionCommand extends BaseCommand
             return Command::INVALID;
         }
 
-        $executor = new ProcessExecutor($this->getIO());
+        $executor = $this->executor ?? new ProcessExecutor($this->getIO());
 
         $written = $executor->executeTty([$this->composer(), 'phpunit', '--write-configuration']);
 
@@ -164,26 +168,25 @@ final class InfectionCommand extends BaseCommand
      * tree shows them, and returns them for the command to take back out of the index; null when git
      * fails. Entries the index already holds are not touched.
      *
-     * @return list<non-empty-string>|null
+     * @return list<string>|null
      */
     private function intendToAdd(ProcessExecutor $executor): array|null
     {
-        $listed = $executor->execute(['git', 'ls-files', '-z', '--others', '--exclude-standard', '--', 'src'], $output);
+        $listed = $executor->execute(['git', 'ls-files', '-z', '--others', '--exclude-standard', 'src'], $output);
 
         if ($listed !== 0) {
             return null;
         }
 
-        $untracked = array_values(array_filter(
-            explode("\0", Values::string($output) ?? ''),
-            static fn (string $path): bool => $path !== '',
-        ));
+        $listing = Values::string($output) ?? '';
 
-        if ($untracked === []) {
+        if ($listing === '') {
             return [];
         }
 
-        return $executor->execute(['git', 'add', '--intent-to-add', '--', ...$untracked]) === 0 ? $untracked : null;
+        $untracked = explode("\0", $listing, -1);
+
+        return $executor->execute(['git', 'add', '--intent-to-add', ...$untracked]) === 0 ? $untracked : null;
     }
 
     /**
@@ -191,7 +194,7 @@ final class InfectionCommand extends BaseCommand
      * index, failing when they stay.
      *
      * @param non-empty-list<string> $command
-     * @param list<non-empty-string> $added
+     * @param list<string>           $added
      */
     private function mutate(ProcessExecutor $executor, array $command, array $added): int
     {
@@ -199,8 +202,7 @@ final class InfectionCommand extends BaseCommand
             $status = $executor->executeTty($command);
         } finally {
             $restored = $added === []
-                || $executor->execute(['git', '--literal-pathspecs', 'rm', '--cached', '--quiet', '--', ...$added])
-                    === 0;
+                || $executor->execute(['git', '--literal-pathspecs', 'rm', '--cached', '--quiet', ...$added]) === 0;
         }
 
         if ($restored) {
@@ -208,8 +210,7 @@ final class InfectionCommand extends BaseCommand
         }
 
         $this->getIO()->writeError(sprintf(
-            '<error>The intent-to-add entries could not be removed from the index: run git rm --cached -- %s'
-            . '</error>',
+            '<error>The intent-to-add entries could not be removed from the index: run git rm --cached -- %s</error>',
             implode(' ', array_map(ProcessExecutor::escape(...), $added)),
         ));
 
