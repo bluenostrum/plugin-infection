@@ -11,6 +11,7 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ### Changed
 
+- Requires PHP 8.6 (`^8.6`), up from 8.5.12; CI runs on 8.6.
 - `composer infection` takes an optional `ProcessExecutor`, so a test runs it in process; Composer's own runs Composer, git and Infection otherwise. Nothing a project sees changes.
 - The repository requires `bluenostrum/plugin-phpunit` `^1.2`, whose `composer coverage` in `ci` fails unless the tests cover every line, and the command tests run in process, since coverage follows no child process: `tests/Composer/run.php` is gone, and `symfony/console`, whose `CommandTester` runs the command, joins `require-dev`. The package is covered to the line, and the tests assert the whole Infection command line.
 
