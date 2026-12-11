@@ -9,6 +9,18 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-11
+
+### Changed
+
+- The package requires `bluenostrum/plugin-composer` `^1.2` at run time, up from `^1.1`; `infection/infection` stays at `^0.35.10`, and the repository is tested on 0.35.15.
+- The repository takes the sibling plugins' PHP 8.6 releases: `bluenostrum/plugin-captainhook` `^2.4`, `bluenostrum/plugin-dependency-analyser` `^2.3`, `bluenostrum/plugin-phpcs` `^2.2`, `bluenostrum/plugin-phpstan` `^2.6`, `bluenostrum/plugin-phpunit` `^1.3` and `bluenostrum/plugin-rector` `^2.3.1`, with `symfony/console` and `symfony/process` at `^8.2.1`.
+- CI runs on `actions/checkout` v7 and `actions/cache` v6.
+
+### Security
+
+- The repository requires `composer/composer` `^2.11.4`, a development requirement, fixing GHSA-9hpw-685q-356f and GHSA-374h-4mh9-7rpm.
+
 ## [2.1.0] - 2026-11-20
 
 ### Changed
@@ -38,7 +50,8 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 - Infection runs PHPUnit on the `var/phpunit.xml` that `bluenostrum/plugin-phpunit` writes: the command has Composer write it first (`composer phpunit --write-configuration`, through the Composer running the command) and stops with its exit code when that fails, and the shipped `infection.json` points `phpUnit.configDir` at `var/`. A repository therefore needs `bluenostrum/plugin-phpunit`, which `bluenostrum/plugin-captainhook` requires wherever there is PHP code; a root `phpunit.xml.dist` is no longer read.
 - The repository runs PHPUnit through `bluenostrum/plugin-phpunit`: `phpunit.xml.dist` is gone, its suites and settings live under `extra.bluenostrum.phpunit` in `composer.json`, and the plugin brings PHPUnit itself, so `phpunit/phpunit` leaves `require-dev`.
 
-[Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/2.1.0...HEAD
+[Unreleased]: https://github.com/bluenostrum/plugin-infection/compare/2.1.1...HEAD
+[2.1.1]: https://github.com/bluenostrum/plugin-infection/compare/2.1.0...2.1.1
 [2.1.0]: https://github.com/bluenostrum/plugin-infection/compare/2.0.1...2.1.0
 [2.0.1]: https://github.com/bluenostrum/plugin-infection/compare/2.0.0...2.0.1
 [2.0.0]: https://github.com/bluenostrum/plugin-infection/compare/1.1.0...2.0.0
