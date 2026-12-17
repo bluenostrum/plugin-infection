@@ -54,6 +54,8 @@ leaving entries you made untouched, and ignores the MSI when nothing changed; it
 cannot mark or unmark them. Nothing on
 the command line is the repository's, so nothing lowers the bar.
 
+## Settings
+
 A repository whose other test suites need a database names the suite the unit tests are under
 `extra.bluenostrum.phpunit` in `composer.json`, which `composer phpunit` reads too:
 
@@ -67,10 +69,13 @@ A repository whose other test suites need a database names the suite the unit te
 }
 ```
 
-The command refuses a `testsuite` that is no non-empty string and runs nothing.
+| Setting | Holds |
+|---|---|
+| `testsuite` | The test suite Infection runs, the one the unit tests are under |
 
-The package declares itself to `bluenostrum/plugin-captainhook` under `extra.bluenostrum.plugin`
-of its own `composer.json`, so `composer ci` runs `composer infection` last.
+The command refuses, and runs nothing:
+
+- A `testsuite` that is no non-empty string.
 
 ## The standard
 
@@ -86,3 +91,8 @@ package at `vendor/bluenostrum/plugin-infection/`, so `../../..` is the project 
 | Ignored | The Doctrine mapping arguments `nullable`, `unique`, `length` and `options: ['default' => …]`, which the schema check guards rather than the tests; they match nothing outside ORM attributes |
 | `timeout` | 10 seconds |
 | `tmpDir`, log | `var/infection`, `var/infection.log` |
+
+## With plugin-captainhook
+
+The package declares itself to `bluenostrum/plugin-captainhook` under `extra.bluenostrum.plugin`
+of its own `composer.json`, so `composer ci` runs `composer infection` last.
