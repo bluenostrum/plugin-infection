@@ -17,6 +17,9 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 - Released publicly on Packagist under the MIT licence; it was proprietary.
 - Every dependency installs from Packagist: the bluenostrum.com Composer repository is gone, and CI needs no private access token.
+- Requires `bluenostrum/plugin-composer` `^1.2.1 || ^2.0`: 2.0.0 is the same code as 1.2.1, released under the MIT licence.
+- Requires `bluenostrum/plugin-phpunit` `^2.0`, whose `composer phpunit --write-configuration` the command runs before Infection: requiring `bluenostrum/plugin-infection` alone now installs it, where `composer infection` failed without it.
+- The repository develops against `bluenostrum/plugin-captainhook` `^3.0`, whose `doctor` accepts a plugin requiring a sibling it runs.
 
 ## [2.1.1] - 2026-12-11
 

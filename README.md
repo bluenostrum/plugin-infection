@@ -11,8 +11,8 @@ The package is published under the MIT licence. It is opinionated by design:
 - It owns the whole configuration, and requires a 100% mutation score: every mutant must be
   killed. The one setting a project makes is the test suite Infection runs. An existing codebase
   should expect many escaped mutants on its first run.
-- It needs `bluenostrum/plugin-phpunit`, whose PHPUnit configuration Infection runs the tests
-  with, and Xdebug for coverage.
+- It requires `bluenostrum/plugin-phpunit`, whose PHPUnit configuration Infection runs the tests
+  with, and needs Xdebug for coverage.
 - With `bluenostrum/plugin-captainhook`, it also runs in the shared `composer ci` pipeline.
 - It needs PHP 8.6 and Composer 2.6 or later.
 
@@ -22,10 +22,9 @@ The package is published under the MIT licence. It is opinionated by design:
 composer require --dev bluenostrum/plugin-infection
 ```
 
-It brings `infection/infection` with it, so the repository drops its own requirement on it.
-Infection runs PHPUnit on the `var/phpunit.xml` that `bluenostrum/plugin-phpunit` writes, so the
-repository needs that plugin too (`bluenostrum/plugin-captainhook` requires it wherever there is PHP
-code); a root `phpunit.xml.dist` is not read. The
+It brings `infection/infection` and `bluenostrum/plugin-phpunit` with it, so the repository drops
+its own requirement on Infection. Infection runs PHPUnit on the `var/phpunit.xml` that
+`bluenostrum/plugin-phpunit` writes; a root `phpunit.xml.dist` is not read. The
 package is a Composer plugin; allow it and Infection's extension installer, and delete
 `infection.json.dist` and the `infection` and `infection-diff` scripts, which the command replaces:
 
