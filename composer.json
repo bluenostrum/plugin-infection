@@ -1,14 +1,27 @@
 {
     "name": "bluenostrum/plugin-infection",
-    "description": "The bluenostrum Infection standard, shipped as the configuration every repository runs Infection with, and the composer infection command",
+    "description": "A strict Infection configuration requiring a 100% mutation score, and a composer infection command running it",
     "license": "MIT",
     "type": "composer-plugin",
+    "keywords": [
+        "infection",
+        "mutation-testing",
+        "testing",
+        "code-quality",
+        "composer-plugin"
+    ],
     "authors": [
         {
             "name": "Antonio del Olmo",
             "email": "adelolmo@bluenostrum.com"
         }
     ],
+    "homepage": "https://github.com/bluenostrum/plugin-infection",
+    "support": {
+        "issues": "https://github.com/bluenostrum/plugin-infection/issues",
+        "source": "https://github.com/bluenostrum/plugin-infection",
+        "security": "https://github.com/bluenostrum/plugin-infection/security/policy"
+    },
     "require": {
         "php": "^8.6",
         "composer-plugin-api": "^2.6",
