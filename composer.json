@@ -1,7 +1,7 @@
 {
     "name": "bluenostrum/plugin-infection",
     "description": "The bluenostrum Infection standard, shipped as the configuration every repository runs Infection with, and the composer infection command",
-    "license": "proprietary",
+    "license": "MIT",
     "type": "composer-plugin",
     "authors": [
         {

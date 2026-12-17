@@ -1,22 +1,22 @@
 # bluenostrum/plugin-infection
 
-The Infection standard every bluenostrum PHP repository shares, shipped as the configuration file
+A mutation testing standard, shipped as the configuration file
 Infection runs with, and the `composer infection` command that runs it. A repository keeps no
 `infection.json.dist` and no `infection` script.
 
+## Before you adopt it
+
+The package is published under the MIT licence. It is opinionated by design:
+
+- It owns the whole configuration, and requires a 100% mutation score: every mutant must be
+  killed. The one setting a project makes is the test suite Infection runs. An existing codebase
+  should expect many escaped mutants on its first run.
+- It needs `bluenostrum/plugin-phpunit`, whose PHPUnit configuration Infection runs the tests
+  with, and Xdebug for coverage.
+- With `bluenostrum/plugin-captainhook`, it also runs in the shared `composer ci` pipeline.
+- It needs PHP 8.6 and Composer 2.6 or later.
+
 ## Installation
-
-The package is private; it is served by the bluenostrum Composer registry, which needs read access
-to the bluenostrum repositories on GitHub:
-
-```json
-"repositories": [
-    {
-        "type": "composer",
-        "url": "https://bluenostrum.com/packages"
-    }
-]
-```
 
 ```bash
 composer require --dev bluenostrum/plugin-infection
