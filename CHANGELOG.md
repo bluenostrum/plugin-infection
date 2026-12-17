@@ -16,6 +16,7 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 ### Changed
 
 - Released publicly on Packagist under the MIT licence; it was proprietary.
+- Every dependency installs from Packagist: the bluenostrum.com Composer repository is gone, and CI needs no private access token.
 
 ## [2.1.1] - 2026-12-11
 

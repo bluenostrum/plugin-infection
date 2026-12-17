@@ -42,12 +42,6 @@
         "symfony/console": "^8.2.1",
         "symfony/process": "^8.2.1"
     },
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://bluenostrum.com/packages"
-        }
-    ],
     "autoload": {
         "psr-4": {
             "Bluenostrum\\Infection\\": "src/"
