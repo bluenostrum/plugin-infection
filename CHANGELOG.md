@@ -9,6 +9,10 @@ Releases up to 1.1.0 are not recorded here; their tags and commits on GitHub des
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `bluenostrum/plugin-composer` `^2.0.1` and `bluenostrum/plugin-phpunit` `^2.0.1`, and the repository develops against the other bluenostrum plugins' latest releases.
+
 ## [3.0.1] - 2026-12-27
 
 ### Changed
