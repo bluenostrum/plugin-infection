@@ -14,7 +14,7 @@ The package is published under the MIT licence. It is opinionated by design:
 - It requires `bluenostrum/plugin-phpunit`, whose PHPUnit configuration Infection runs the tests
   with, and needs Xdebug for coverage.
 - With `bluenostrum/plugin-captainhook`, it also runs in the shared `composer ci` pipeline.
-- It needs PHP 8.6 and Composer 2.6 or later.
+- It needs PHP 8.6.1 and Composer 2.6 or later.
 
 ## Installation
 
